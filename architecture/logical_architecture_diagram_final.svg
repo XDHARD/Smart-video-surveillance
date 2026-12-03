@@ -211,7 +211,7 @@
     <rect x="1186" y="498" width="181" height="20" rx="10" fill="#B45309"/>
     <text x="1276.5" y="511.5" font-family="'Segoe UI', Arial, sans-serif" font-size="10" font-weight="700" fill="#FFFFFF" text-anchor="middle">Етап 3.3 (SLA &lt;= 200 ms)</text>
     <text x="1352" y="532" font-family="'Segoe UI', Arial, sans-serif" font-size="13.4" font-weight="700" fill="#78350F" text-anchor="middle">Реальна перевірка latency_ms</text>
-    <text x="1352" y="552.5" font-family="'Segoe UI', Arial, sans-serif" font-size="11.4" font-weight="400" fill="#334155" text-anchor="middle">• Медіана CPU 49.6 / 53.0 ms (&lt; 200 ms)</text>
+    <text x="1352" y="552.5" font-family="'Segoe UI', Arial, sans-serif" font-size="11.4" font-weight="400" fill="#334155" text-anchor="middle">• Медіана CPU 49.8 / 56.0 ms (&lt; 200 ms)</text>
 <text x="1352" y="568.1" font-family="'Segoe UI', Arial, sans-serif" font-size="11.4" font-weight="400" fill="#334155" text-anchor="middle">• При &gt; 200 ms -&gt; безпечний FALLBACK_NULL</text>
   </g>
 
