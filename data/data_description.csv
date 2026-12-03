@@ -1,0 +1,34 @@
+﻿Специфікація атрибутів таблиці security_event_log
+Назва атрибута;Тип даних;Обов'язковість;Джерело даних;Короткий опис
+event_id;Integer (PK);NOT NULL;База даних (PostgreSQL);Унікальний числовий ідентифікатор зафіксованої події
+timestamp;Datetime (ISO 8601);NOT NULL;Сервер точного часу (NTP);Точні дата і час події з точністю до мілісекунд
+camera_id;String;NOT NULL;Реєстр камер (сенсори);Унікальний ідентифікатор камери спостереження
+event_type;Categorical (String);NOT NULL;Модуль правил / моніторингу;Тип події: intrusion, line_crossed, motion_detected, camera_offline
+object_class;Categorical (String);NULL;Модель ШІ (детекція);Розпізнаний клас (person, car, animal, unknown); NULL при camera_offline
+confidence;Float (0.00–1.00);NULL;Модель ШІ (детекція);Впевненість моделі; NULL при camera_offline або без-ШІ тригері
+bbox_coords;Array / JSON [x_center, y_center, w, h];NULL;Модель ШІ (детекція);Формат YOLO: нормалізовані центр (x_center, y_center) та розміри (w, h) у [0.00; 1.00]; NULL при camera_offline
+track_id;Integer;NULL;Модуль трекінгу (ШІ);Тимчасовий номер об'єкта між кадрами; NULL при camera_offline
+zone_id;String (FK -> camera_zones);NULL;Налаштування користувача;Ідентифікатор охоронної зони; NULL для загальнокамерних подій (camera_offline)
+is_intrusion;Boolean;NOT NULL;Модуль правил безпеки;Ознака підтвердженого порушення периметра (за замовч. false)
+snapshot_url;String (URI);NULL;Хмарне сховище / NVR;Посилання на ключовий кадр (.jpg / .webp); NULL якщо кадр недоступний при збої
+push_sent;Boolean;NOT NULL;Шлюз сповіщень (APNs / FCM);Факт відправлення Push на пристрій власника (за замовч. false)
+
+Пов'язані структури (просторові дані та часові ряди)
+Сутність.Атрибут;Тип даних;Обов'язковість;Джерело даних;Короткий опис
+camera_zones.zone_polygon;Geometry / Polygon JSON;NOT NULL;Користувач (веб / застосунок);Масив нормалізованих вершин багатокутника [(x1, y1), (x2, y2), ...] у [0.00; 1.00]
+object_tracks.trajectory_series;Time-Series Array;NOT NULL;Модуль трекінгу (ШІ);Часовий ряд позицій об'єкта [(x_center, y_center, timestamp), ...] за Track ID
+camera_telemetry.fps_series;Time-Series Float;NOT NULL;IP-камери (RTSP / ONVIF);Часовий ряд фактичної частоти кадрів (FPS) для контролю якості потоку
+
+Приклади даних (таблиця security_event_log)
+event_id;timestamp;camera_id;event_type;object_class;confidence;bbox_coords;track_id;zone_id;is_intrusion;snapshot_url;push_sent
+10481;2026-12-01 02:14:22.105;CAM_BACKYARD_01;intrusion;person;0.94;[0.42, 0.55, 0.12, 0.35];42;zone_restricted_garden;true;/storage/snaps/10481.jpg;true
+10482;2026-12-01 02:14:23.012;CAM_BACKYARD_01;intrusion;person;0.96;[0.44, 0.53, 0.13, 0.36];42;zone_restricted_garden;true;/storage/snaps/10482.jpg;false
+10483;2026-12-01 05:40:11.782;CAM_GATE_FRONT;motion_detected;animal;0.88;[0.78, 0.82, 0.08, 0.10];17;zone_driveway;false;/storage/snaps/10483.jpg;false
+10484;2026-12-01 08:12:05.441;CAM_GATE_FRONT;motion_detected;car;0.97;[0.20, 0.40, 0.45, 0.38];19;zone_driveway;false;/storage/snaps/10484.jpg;false
+10485;2026-12-01 11:30:45.910;CAM_GARAGE_02;intrusion;person;0.61;[0.10, 0.25, 0.15, 0.40];24;zone_garage_interior;true;/storage/snaps/10485.jpg;true
+10486;2026-12-01 14:05:10.330;CAM_BACKYARD_02;camera_offline;NULL;NULL;NULL;NULL;NULL;false;NULL;true
+
+Примітки до прикладів:
+- Рядок 10482: push_sent = false через пригнічення повторного сповіщення для того ж track_id = 42.
+- Рядок 10484: is_intrusion = false, оскільки рух автомобіля вдень дозволений активним розкладом охорони.
+- Рядок 10486: технічна подія camera_offline — поля детекції ШІ та зони (object_class, confidence, bbox_coords, track_id, zone_id, snapshot_url) мають значення NULL; push_sent = true (сервісне сповіщення про втрату зв'язку).

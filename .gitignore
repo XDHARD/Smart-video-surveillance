@@ -1,0 +1,20 @@
+# Virtual environments & caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.pytest_cache/
+
+# Heavy datasets & pretrained weights downloaded automatically by the notebook
+data/coco128/
+data/coco128.zip
+data/vtest.avi
+data/preview/
+weights/*.pt
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

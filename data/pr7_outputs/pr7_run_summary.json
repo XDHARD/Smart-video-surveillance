@@ -1,0 +1,336 @@
+{
+  "examples": [
+    {
+      "num": 1,
+      "example": "CCTV vtest.avi #0, зона двору (3 порушники одночасно >= 0.75)",
+      "expected": "3 тривоги UC-01_AUTO_ALARM (tid=[1, 2, 3], push=True)",
+      "actual": "3 події UC-01_AUTO_ALARM (tid=[1, 2, 3], push=True)",
+      "verdict": "коректно"
+    },
+    {
+      "num": 2,
+      "example": "CCTV vtest.avi #0..#11, постійна zone_east_gate (вхід tid=8 на #11, conf=0.706)",
+      "expected": "UC-02_OPERATOR_VERIFY (сіра зона [0.45; 0.75))",
+      "actual": "UC-02_OPERATOR_VERIFY (person, conf=0.706, tid=8)",
+      "verdict": "коректно"
+    },
+    {
+      "num": 3,
+      "example": "COCO128 000000000109.jpg (верхній ракурс набережної, пішоходи вдалині, conf=0.731)",
+      "expected": "UC-02_OPERATOR_VERIFY (перевірка оператором [0.45; 0.75))",
+      "actual": "UC-02_OPERATOR_VERIFY (person, conf=0.731)",
+      "verdict": "коректно"
+    },
+    {
+      "num": 4,
+      "example": "CCTV vtest.avi #1..#5 після прикладу 1 (активні треки [2, 1, 3])",
+      "expected": "TRACK_SUPPRESSED_DP03 по всіх треках (push=False)",
+      "actual": "TRACK_SUPPRESSED_DP03 для 3 треків (len_traj=6, push=False)",
+      "verdict": "коректно"
+    },
+    {
+      "num": 5,
+      "example": "COCO128 000000000307.jpg (собака у дворі, conf=0.828)",
+      "expected": "NON_TARGET_LOG_ONLY (animal, is_intrusion=False)",
+      "actual": "NON_TARGET_LOG_ONLY (animal, is_intrusion=False)",
+      "verdict": "коректно"
+    },
+    {
+      "num": 6,
+      "example": "COCO128 000000000094.jpg (легкове авто на дорозі, conf=0.896)",
+      "expected": "NON_TARGET_LOG_ONLY (car, is_intrusion=False)",
+      "actual": "NON_TARGET_LOG_ONLY (car, is_intrusion=False)",
+      "verdict": "коректно"
+    },
+    {
+      "num": 7,
+      "example": "CCTV vtest.avi #0, вузька охоронна зона [0.02..0.28], пішоходи при x>=0.35",
+      "expected": "OUTSIDE_ZONE_IGNORED (in_zone=False, push=False)",
+      "actual": "OUTSIDE_ZONE_IGNORED (person, in_zone=False, push=False)",
+      "verdict": "коректно"
+    },
+    {
+      "num": 8,
+      "example": "CCTV vtest.avi #0 із заслоненням 90% площі об'єктива (uniform=90.0%)",
+      "expected": "SABOTAGE_ALERT_DP10 (поля ШІ=NULL, push=True)",
+      "actual": "SABOTAGE_ALERT_DP10 (class=None, push=True, SABOTAGE_COVERED_LENS)",
+      "verdict": "коректно"
+    },
+    {
+      "num": 9,
+      "example": "CCTV vtest.avi #0 із затримкою інференсу > 200 ms (фактично 262.69 ms)",
+      "expected": "FALLBACK_NULL (безпечна відмова з NULL, без падіння)",
+      "actual": "FALLBACK_NULL (class=None, conf=None)",
+      "verdict": "коректно"
+    },
+    {
+      "num": 10,
+      "example": "Сутінковий кадр CCTV vtest.avi #0 (25% яскравості, lap=45.6, unif=0.5579)",
+      "expected": "3 тривоги UC-01_AUTO_ALARM (порушники видимі при зниженому освітленні)",
+      "actual": "3 події UC-01_AUTO_ALARM (confs=[0.836, 0.83, 0.825])",
+      "verdict": "коректно"
+    },
+    {
+      "num": 11,
+      "example": "COCO128 000000000208.jpg (іграшкова фігурка перед дзеркалом; людей у кадрі немає)",
+      "expected": "Ігнорування / відсутність тривоги (GT: sink, toothbrush)",
+      "actual": "UC-01_AUTO_ALARM (person, conf=0.851 >= 0.75, push=True)",
+      "verdict": "помилка"
+    },
+    {
+      "num": 12,
+      "example": "COCO128 000000000520.jpg (людина-силует на пірсі проти яскравого неба, GT=person)",
+      "expected": "UC-02_OPERATOR_VERIFY (виявлення людини в зоні пірса)",
+      "actual": "IGNORED_LOW_CONF (person conf=0.447 < T_low=0.450)",
+      "verdict": "помилка"
+    },
+    {
+      "num": 13,
+      "example": "COCO128 000000000149.jpg (12 віддалених людей у парку < 25 px заввишки)",
+      "expected": "UC-02_OPERATOR_VERIFY (виявлення групи осіб у зоні парку)",
+      "actual": "IGNORED_LOW_CONF (макс. person conf=0.359 < T_low=0.450; 12/12 пропущено)",
+      "verdict": "помилка"
+    },
+    {
+      "num": 14,
+      "example": "Помірне розмиття рухом/дощем на vtest.avi #0 (GaussianBlur 15x15, lap=2.97)",
+      "expected": "UC-01_AUTO_ALARM (порушники розпізнаються моделлю з conf до 0.815)",
+      "actual": "SABOTAGE_ALERT_DP10 (DEGRADED_EXTREME_BLUR: блокування аналізу при lap < 15.0)",
+      "verdict": "помилка"
+    }
+  ],
+  "sweep": [
+    {
+      "threshold": 0.25,
+      "accuracy": 0.9531,
+      "precision": 0.9661,
+      "recall": 0.9344,
+      "f1": 0.95,
+      "far": 0.0299,
+      "miss_rate": 0.0656,
+      "tn": 65,
+      "fp": 2,
+      "fn": 4,
+      "tp": 57
+    },
+    {
+      "threshold": 0.35,
+      "accuracy": 0.9531,
+      "precision": 0.9825,
+      "recall": 0.918,
+      "f1": 0.9492,
+      "far": 0.0149,
+      "miss_rate": 0.082,
+      "tn": 66,
+      "fp": 1,
+      "fn": 5,
+      "tp": 56
+    },
+    {
+      "threshold": 0.4,
+      "accuracy": 0.9453,
+      "precision": 0.9821,
+      "recall": 0.9016,
+      "f1": 0.9402,
+      "far": 0.0149,
+      "miss_rate": 0.0984,
+      "tn": 66,
+      "fp": 1,
+      "fn": 6,
+      "tp": 55
+    },
+    {
+      "threshold": 0.45,
+      "accuracy": 0.9375,
+      "precision": 0.9818,
+      "recall": 0.8852,
+      "f1": 0.931,
+      "far": 0.0149,
+      "miss_rate": 0.1148,
+      "tn": 66,
+      "fp": 1,
+      "fn": 7,
+      "tp": 54
+    },
+    {
+      "threshold": 0.5,
+      "accuracy": 0.9297,
+      "precision": 0.9815,
+      "recall": 0.8689,
+      "f1": 0.9217,
+      "far": 0.0149,
+      "miss_rate": 0.1311,
+      "tn": 66,
+      "fp": 1,
+      "fn": 8,
+      "tp": 53
+    },
+    {
+      "threshold": 0.55,
+      "accuracy": 0.9297,
+      "precision": 0.9815,
+      "recall": 0.8689,
+      "f1": 0.9217,
+      "far": 0.0149,
+      "miss_rate": 0.1311,
+      "tn": 66,
+      "fp": 1,
+      "fn": 8,
+      "tp": 53
+    },
+    {
+      "threshold": 0.6,
+      "accuracy": 0.8984,
+      "precision": 0.98,
+      "recall": 0.8033,
+      "f1": 0.8829,
+      "far": 0.0149,
+      "miss_rate": 0.1967,
+      "tn": 66,
+      "fp": 1,
+      "fn": 12,
+      "tp": 49
+    },
+    {
+      "threshold": 0.65,
+      "accuracy": 0.8906,
+      "precision": 0.9796,
+      "recall": 0.7869,
+      "f1": 0.8727,
+      "far": 0.0149,
+      "miss_rate": 0.2131,
+      "tn": 66,
+      "fp": 1,
+      "fn": 13,
+      "tp": 48
+    },
+    {
+      "threshold": 0.7,
+      "accuracy": 0.8828,
+      "precision": 0.9792,
+      "recall": 0.7705,
+      "f1": 0.8624,
+      "far": 0.0149,
+      "miss_rate": 0.2295,
+      "tn": 66,
+      "fp": 1,
+      "fn": 14,
+      "tp": 47
+    },
+    {
+      "threshold": 0.75,
+      "accuracy": 0.8594,
+      "precision": 0.9778,
+      "recall": 0.7213,
+      "f1": 0.8302,
+      "far": 0.0149,
+      "miss_rate": 0.2787,
+      "tn": 66,
+      "fp": 1,
+      "fn": 17,
+      "tp": 44
+    },
+    {
+      "threshold": 0.8,
+      "accuracy": 0.8359,
+      "precision": 0.9762,
+      "recall": 0.6721,
+      "f1": 0.7961,
+      "far": 0.0149,
+      "miss_rate": 0.3279,
+      "tn": 66,
+      "fp": 1,
+      "fn": 20,
+      "tp": 41
+    },
+    {
+      "threshold": 0.85,
+      "accuracy": 0.7969,
+      "precision": 0.973,
+      "recall": 0.5902,
+      "f1": 0.7347,
+      "far": 0.0149,
+      "miss_rate": 0.4098,
+      "tn": 66,
+      "fp": 1,
+      "fn": 25,
+      "tp": 36
+    }
+  ],
+  "policies": [
+    {
+      "t_low": 0.35,
+      "t_auto": 0.75,
+      "auto_frames": 45,
+      "auto_pct": 35.2,
+      "hitl_frames": 12,
+      "hitl_pct": 9.4,
+      "fn_missed": 5,
+      "fp_auto": 1,
+      "fp_total": 1,
+      "f1_at_t_low": 0.9492
+    },
+    {
+      "t_low": 0.45,
+      "t_auto": 0.75,
+      "auto_frames": 45,
+      "auto_pct": 35.2,
+      "hitl_frames": 10,
+      "hitl_pct": 7.8,
+      "fn_missed": 7,
+      "fp_auto": 1,
+      "fp_total": 1,
+      "f1_at_t_low": 0.931
+    },
+    {
+      "t_low": 0.45,
+      "t_auto": 0.8,
+      "auto_frames": 42,
+      "auto_pct": 32.8,
+      "hitl_frames": 13,
+      "hitl_pct": 10.2,
+      "fn_missed": 7,
+      "fp_auto": 1,
+      "fp_total": 1,
+      "f1_at_t_low": 0.931
+    },
+    {
+      "t_low": 0.5,
+      "t_auto": 0.8,
+      "auto_frames": 42,
+      "auto_pct": 32.8,
+      "hitl_frames": 12,
+      "hitl_pct": 9.4,
+      "fn_missed": 8,
+      "fp_auto": 1,
+      "fp_total": 1,
+      "f1_at_t_low": 0.9217
+    }
+  ],
+  "vtest_250_tracks": {
+    "frames": 250,
+    "unique_tracks": 19,
+    "raw_person_detections": 1543,
+    "tracks_with_gaps": 13,
+    "tracks_with_conf_below_045": 11
+  },
+  "blur_stress": {
+    "lap_var": 2.97,
+    "uniform_share": 0.1523,
+    "dp10_blocked_status": "DEGRADED_EXTREME_BLUR",
+    "yolo_confs_without_dp10": [
+      0.8153,
+      0.8152,
+      0.7671
+    ]
+  },
+  "dusk_stress": {
+    "lap_var": 45.6,
+    "uniform_share": 0.5579,
+    "detected_confs": [
+      0.8359,
+      0.8301,
+      0.8252
+    ]
+  }
+}

@@ -1,0 +1,385 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2360" height="980" viewBox="0 0 2360 980">
+  <defs>
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#334155"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#1D4ED8"/>
+    </marker>
+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#7C3AED"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#15803D"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#DC2626"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#D97706"/>
+    </marker>
+    <filter id="shadow-sm" x="-4%" y="-4%" width="108%" height="110%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0F172A" flood-opacity="0.07"/>
+    </filter>
+  </defs>
+
+  <rect width="2360" height="980" fill="#FFFFFF"/>
+
+  <text x="1180" y="34" font-family="'Segoe UI', Arial, sans-serif" font-size="22" font-weight="700" fill="#0F172A" text-anchor="middle">Фінальна логічна архітектура системи інтелектуального відеоспостереження (ПР-1 — ПР-8)</text>
+  <text x="1180" y="56" font-family="'Segoe UI', Arial, sans-serif" font-size="13" fill="#475569" text-anchor="middle">Наскрізний потік: Користувачі та джерела → Вхідні компоненти ([1], [2], [7]) → Дані ([S1], ПР-2) → Компонент ШІ [3] → Рішення [4] → Результат ([5], [6]/[S2], [8]→[S3], [9], Актор)</text>
+
+  
+  <g>
+    <rect x="32" y="76" width="316" height="34" rx="8" fill="#334155"/>
+    <text x="190" y="98" font-family="'Segoe UI', Arial, sans-serif" font-size="13.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">1. Користувачі / Джерела</text>
+  </g>
+  
+  <g>
+    <rect x="392" y="76" width="340" height="34" rx="8" fill="#1E3A8A"/>
+    <text x="562" y="98" font-family="'Segoe UI', Arial, sans-serif" font-size="13.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">2. Компоненти входу</text>
+  </g>
+  
+  <g>
+    <rect x="776" y="76" width="344" height="34" rx="8" fill="#059669"/>
+    <text x="948" y="98" font-family="'Segoe UI', Arial, sans-serif" font-size="13.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">3. Дані та сховища (ПР-2)</text>
+  </g>
+  
+  <g>
+    <rect x="1164" y="76" width="376" height="34" rx="8" fill="#6D28D9"/>
+    <text x="1352" y="98" font-family="'Segoe UI', Arial, sans-serif" font-size="13.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">4. Компонент ШІ [3] і сервіси</text>
+  </g>
+  
+  <g>
+    <rect x="1584" y="76" width="356" height="34" rx="8" fill="#B45309"/>
+    <text x="1762" y="98" font-family="'Segoe UI', Arial, sans-serif" font-size="13.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">5. Рішення (ПР-3 / ПР-7)</text>
+  </g>
+  
+  <g>
+    <rect x="1984" y="76" width="344" height="34" rx="8" fill="#B91C1C"/>
+    <text x="2156" y="98" font-family="'Segoe UI', Arial, sans-serif" font-size="13.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">6. Результат для системи</text>
+  </g>
+
+  <!-- COL 1: Users & External Sources -->
+  
+  <g filter="url(#shadow-sm)">
+    <rect x="32" y="134" width="316" height="198" rx="11" fill="#FAF5FF" stroke="#7C3AED" stroke-width="2"/>
+    <rect x="44" y="144" width="93" height="20" rx="10" fill="#6D28D9"/>
+    <text x="90.5" y="157.5" font-family="'Segoe UI', Arial, sans-serif" font-size="10" font-weight="700" fill="#FFFFFF" text-anchor="middle">Користувачі</text>
+    <text x="190" y="178" font-family="'Segoe UI', Arial, sans-serif" font-size="13.4" font-weight="700" fill="#4C1D95" text-anchor="middle">Власник, Оператор охорони</text>
+<text x="190" y="195.5" font-family="'Segoe UI', Arial, sans-serif" font-size="13.4" font-weight="700" fill="#4C1D95" text-anchor="middle">та Системний адміністратор</text>
+    <text x="190" y="216" font-family="'Segoe UI', Arial, sans-serif" font-size="11.4" font-weight="400" fill="#334155" text-anchor="middle">• Налаштовують зони й пороги (UC-03)</text>
+<text x="190" y="231.6" font-family="'Segoe UI', Arial, sans-serif" font-size="11.4" font-weight="400" fill="#334155" text-anchor="middle">• Верифікують сумніви в HITL (UC-02)</text>
+<text x="190" y="247.2" font-family="'Segoe UI', Arial, sans-serif" font-size="11.4" font-weight="400" fill="#334155" text-anchor="middle">• Отримують тривоги, переглядають архів</text>
+<text x="190" y="262.8" font-family="'Segoe UI', Arial, sans-serif" font-size="11.4" font-weight="400" fill="#334155" text-anchor="middle">• Затверджують зразки ретрейну (DP-05)</text>
+  </g>
+
+  
+  <g filter="url(#shadow-sm)">
+    <rect x="32" y="372" width="316" height="210" rx="11" fill="#F1F5F9" stroke="#475569" stroke-width="2" stroke-dasharray="5 3"/>
+    <rect x="44" y="382" width="127" height="20" rx="10" fill="#475569"/>
+    <text x="107.5" y="395.5" font-family="'Segoe UI', Arial, sans-serif" font-size="10" font-weight="700" fill="#FFFFFF" text-anchor="middle">Зовнішні джерела</text>
+    <text x="190" y="416" font-family="'Segoe UI', Arial, sans-serif" font-size="13.4" font-weight="700" fill="#0F172A" text-anchor="middle">IP / PTZ Камери спостереження</text>
+<text x="190" y="433.5" font-family="'Segoe UI', Arial, sans-serif" font-size="13.4" font-weight="700" fill="#0F172A" text-anchor="middle">та Служба часу (NTP)</text>
+    <text x="190" y="454" font-family="'Segoe UI', Arial, sans-serif" font-size="11.4" font-weight="400" fill="#334155" text-anchor="middle">• Неперервний потік RTSP / ONVIF</text>
+<text x="190" y="469.6" font-family="'Segoe UI', Arial, sans-serif" font-size="11.4" font-weight="400" fill="#334155" text-anchor="middle">• Еталонний час ISO 8601 (точність мс)</text>
+<text x="190" y="485.2" font-family="'Segoe UI', Arial, sans-serif" font-size="11.4" font-weight="400" fill="#334155" text-anchor="middle">• Телеметрія стану сенсора й FPS</text>
+<text x="190" y="500.8" font-family="'Segoe UI', Arial, sans-serif" font-size="11.4" font-weight="400" fill="#334155" text-anchor="middle">• Виконання команд наведення (DP-07)</text>
+  </g>
+
+  
+  <g filter="url(#shadow-sm)">
+    <rect x="32" y="622" width="316" height="160" rx="11" fill="#F1F5F9" stroke="#475569" stroke-width="2" stroke-dasharray="5 3"/>
+    <rect x="44" y="632" width="134" height="20" rx="10" fill="#475569"/>
+    <text x="111" y="645.5" font-family="'Segoe UI', Arial, sans-serif" font-size="10" font-weight="700" fill="#FFFFFF" text-anchor="middle">Зовнішні адресати</text>
+    <text x="190" y="666" font-family="'Segoe UI', Arial, sans-serif" font-size="13.4" font-weight="700" fill="#0F172A" text-anchor="middle">Канали сповіщень і</text>
+<text x="190" y="683.5" font-family="'Segoe UI', Arial, sans-serif" font-size="13.4" font-weight="700" fill="#0F172A" text-anchor="middle">Пульт охорони</text>
+    <text x="190" y="704" font-family="'Segoe UI', Arial, sans-serif" font-size="11.4" font-weight="400" fill="#334155" text-anchor="middle">• Мобільний Push (APNs / FCM) / SMS</text>
+<text x="190" y="719.6" font-family="'Segoe UI', Arial, sans-serif" font-size="11.4" font-weight="400" fill="#334155" text-anchor="middle">• Екстрений сигнал тривоги на пульт</text>
+<text x="190" y="735.2" font-family="'Segoe UI', Arial, sans-serif" font-size="11.4" font-weight="400" fill="#334155" text-anchor="middle">• Зворотний статус доставки для аудиту</text>
+  </g>
+
+  <!-- COL 2: Input & Analytics Components -->
+  
+  <g filter="url(#shadow-sm)">
+    <rect x="392" y="134" width="340" height="190" rx="11" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+    <rect x="404" y="144" width="106" height="20" rx="10" fill="#1D4ED8"/>
+    <text x="457" y="157.5" font-family="'Segoe UI', Arial, sans-serif" font-size="10" font-weight="700" fill="#FFFFFF" text-anchor="middle">Компонент [1]</text>
+    <text x="562" y="178" font-family="'Segoe UI', Arial, sans-serif" font-size="13.4" font-weight="700" fill="#0F172A" text-anchor="middle">Клієнтський інтерфейс</text>
+<text x="562" y="195.5" font-family="'Segoe UI', Arial, sans-serif" font-size="13.4" font-weight="700" fill="#0F172A" text-anchor="middle">та панель керування</text>
+    <text x="562" y="216" font-family="'Segoe UI', Arial, sans-serif" font-size="11.4" font-weight="400" fill="#334155" text-anchor="middle">• Редактор полігонів і порогів (DP-06)</text>
+<text x="562" y="231.6" font-family="'Segoe UI', Arial, sans-serif" font-size="11.4" font-weight="400" fill="#334155" text-anchor="middle">• Черга верифікації сумнівних подій (UC-02)</text>
+<text x="562" y="247.2" font-family="'Segoe UI', Arial, sans-serif" font-size="11.4" font-weight="400" fill="#334155" text-anchor="middle">• Перегляд архіву [6] та експорт кліпів</text>
+<text x="562" y="262.8" font-family="'Segoe UI', Arial, sans-serif" font-size="11.4" font-weight="400" fill="#334155" text-anchor="middle">• Ручне наведення PTZ та погодження [8]</text>
+  </g>
+
+  
+  <g filter="url(#shadow-sm)">
+    <rect x="392" y="348" width="340" height="174" rx="11" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+    <rect x="404" y="358" width="106" height="20" rx="10" fill="#1D4ED8"/>
+    <text x="457" y="371.5" font-family="'Segoe UI', Arial, sans-serif" font-size="10" font-weight="700" fill="#FFFFFF" text-anchor="middle">Компонент [7]</text>
+    <text x="562" y="392" font-family="'Segoe UI', Arial, sans-serif" font-size="13.4" font-weight="700" fill="#0F172A" text-anchor="middle">Конфігурація, валідація</text>
+<text x="562" y="409.5" font-family="'Segoe UI', Arial, sans-serif" font-size="13.4" font-weight="700" fill="#0F172A" text-anchor="middle">та аналітика шуму</text>
+    <text x="562" y="430" font-family="'Segoe UI', Arial, sans-serif" font-size="11.4" font-weight="400" fill="#334155" text-anchor="middle">• Перевіряє геометрію зон та T_low [0.35; 0.70]</text>
+<text x="562" y="445.6" font-family="'Segoe UI', Arial, sans-serif" font-size="11.4" font-weight="400" fill="#334155" text-anchor="middle">• Оцінює 30-денну базову лінію тривог</text>
+<text x="562" y="461.2" font-family="'Segoe UI', Arial, sans-serif" font-size="11.4" font-weight="400" fill="#334155" text-anchor="middle">• Зберігає затверджені політики у [S1]</text>
+  </g>
+
+  
+  <g filter="url(#shadow-sm)">
+    <rect x="392" y="546" width="340" height="236" rx="11" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+    <rect x="404" y="556" width="106" height="20" rx="10" fill="#1D4ED8"/>
+    <text x="457" y="569.5" font-family="'Segoe UI', Arial, sans-serif" font-size="10" font-weight="700" fill="#FFFFFF" text-anchor="middle">Компонент [2]</text>
+    <text x="562" y="590" font-family="'Segoe UI', Arial, sans-serif" font-size="13.4" font-weight="700" fill="#0F172A" text-anchor="middle">Прийом потоків і</text>
+<text x="562" y="607.5" font-family="'Segoe UI', Arial, sans-serif" font-size="13.4" font-weight="700" fill="#0F172A" text-anchor="middle">моніторинг сенсорів</text>
+    <text x="562" y="628" font-family="'Segoe UI', Arial, sans-serif" font-size="11.4" font-weight="400" fill="#334155" text-anchor="middle">• Синхронізує час NTP, знімає шум</text>
+<text x="562" y="643.6" font-family="'Segoe UI', Arial, sans-serif" font-size="11.4" font-weight="400" fill="#334155" text-anchor="middle">• Масштабує кадри до 640x640 RGB</text>
+<text x="562" y="659.2" font-family="'Segoe UI', Arial, sans-serif" font-size="11.4" font-weight="400" fill="#334155" text-anchor="middle">• Керує частотою кадрів при піках (DP-11)</text>
+<text x="562" y="674.8" font-family="'Segoe UI', Arial, sans-serif" font-size="11.4" font-weight="400" fill="#334155" text-anchor="middle">• Шле сирий потік у [6], кадри до [3],</text>
+<text x="562" y="690.4" font-family="'Segoe UI', Arial, sans-serif" font-size="11.4" font-weight="400" fill="#334155" text-anchor="middle">  телеметрію FPS у [S1], PTZ на камери</text>
+  </g>
+
+  <!-- COL 3: Data & Storage -->
+  
+  <g filter="url(#shadow-sm)">
+    <rect x="776" y="134" width="344" height="236" rx="11" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+    <rect x="788" y="144" width="100" height="20" rx="10" fill="#059669"/>
+    <text x="838" y="157.5" font-family="'Segoe UI', Arial, sans-serif" font-size="10" font-weight="700" fill="#FFFFFF" text-anchor="middle">Сховище [S1]</text>
+    <text x="948" y="178" font-family="'Segoe UI', Arial, sans-serif" font-size="13.4" font-weight="700" fill="#064E3B" text-anchor="middle">Події, конфігурації,</text>
+<text x="948" y="195.5" font-family="'Segoe UI', Arial, sans-serif" font-size="13.4" font-weight="700" fill="#064E3B" text-anchor="middle">траєкторії та телеметрія</text>
+    <text x="948" y="216" font-family="'Segoe UI', Arial, sans-serif" font-size="11.4" font-weight="400" fill="#334155" text-anchor="middle">• Полігони camera_zones.zone_polygon</text>
+<text x="948" y="231.6" font-family="'Segoe UI', Arial, sans-serif" font-size="11.4" font-weight="400" fill="#334155" text-anchor="middle">• Пороги T_low (0.45 день / 0.35 ніч),</text>
+<text x="948" y="247.2" font-family="'Segoe UI', Arial, sans-serif" font-size="11.4" font-weight="400" fill="#334155" text-anchor="middle">  T_auto = 0.75, дозволені target_classes</text>
+<text x="948" y="262.8" font-family="'Segoe UI', Arial, sans-serif" font-size="11.4" font-weight="400" fill="#334155" text-anchor="middle">• Журнал security_event_log (і NULL-логи)</text>
+<text x="948" y="278.4" font-family="'Segoe UI', Arial, sans-serif" font-size="11.4" font-weight="400" fill="#334155" text-anchor="middle">• Історія траєкторій і аудит доставки</text>
+  </g>
+
+  
+  <g filter="url(#shadow-sm)">
+    <rect x="776" y="396" width="344" height="204" rx="11" fill="#F8FAFC" stroke="#64748B" stroke-width="2"/>
+    <rect x="788" y="406" width="140" height="20" rx="10" fill="#475569"/>
+    <text x="858" y="419.5" font-family="'Segoe UI', Arial, sans-serif" font-size="10" font-weight="700" fill="#FFFFFF" text-anchor="middle">Вхідні дані (ПР-2)</text>
+    <text x="948" y="440" font-family="'Segoe UI', Arial, sans-serif" font-size="13.4" font-weight="700" fill="#1E293B" text-anchor="middle">Нормалізований кадр</text>
+<text x="948" y="457.5" font-family="'Segoe UI', Arial, sans-serif" font-size="13.4" font-weight="700" fill="#1E293B" text-anchor="middle">та буфер трекера (t - 1)</text>
+    <text x="948" y="478" font-family="'Segoe UI', Arial, sans-serif" font-size="11.4" font-weight="400" fill="#334155" text-anchor="middle">• frame_bgr: тензор 640x640 RGB</text>
+<text x="948" y="493.6" font-family="'Segoe UI', Arial, sans-serif" font-size="11.4" font-weight="400" fill="#334155" text-anchor="middle">• camera_id та timestamp (ISO 8601)</text>
+<text x="948" y="509.2" font-family="'Segoe UI', Arial, sans-serif" font-size="11.4" font-weight="400" fill="#334155" text-anchor="middle">• Індекси різкості й однорідності кадру</text>
+<text x="948" y="524.8" font-family="'Segoe UI', Arial, sans-serif" font-size="11.4" font-weight="400" fill="#334155" text-anchor="middle">• Рекурентна пам'ять ByteTrack (t - 1)</text>
+  </g>
+
+  
+  <g filter="url(#shadow-sm)">
+    <rect x="776" y="626" width="344" height="156" rx="11" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+    <rect x="788" y="636" width="147" height="20" rx="10" fill="#059669"/>
+    <text x="861.5" y="649.5" font-family="'Segoe UI', Arial, sans-serif" font-size="10" font-weight="700" fill="#FFFFFF" text-anchor="middle">Сховища [S2] і [S3]</text>
+    <text x="948" y="670" font-family="'Segoe UI', Arial, sans-serif" font-size="13.4" font-weight="700" fill="#064E3B" text-anchor="middle">Медіаархів [S2] та пул</text>
+<text x="948" y="687.5" font-family="'Segoe UI', Arial, sans-serif" font-size="13.4" font-weight="700" fill="#064E3B" text-anchor="middle">зворотного зв'язку [S3]</text>
+    <text x="948" y="708" font-family="'Segoe UI', Arial, sans-serif" font-size="11.4" font-weight="400" fill="#334155" text-anchor="middle">• [S2]: відеокліпи-докази й ключові кадри</text>
+<text x="948" y="723.6" font-family="'Segoe UI', Arial, sans-serif" font-size="11.4" font-weight="400" fill="#334155" text-anchor="middle">• [S3]: очищені кадри з мітками «Точно/Хибно»</text>
+<text x="948" y="739.2" font-family="'Segoe UI', Arial, sans-serif" font-size="11.4" font-weight="400" fill="#334155" text-anchor="middle">  для періодичного донавчання моделі [3]</text>
+  </g>
+
+  <!-- COL 4: AI Component [3] + Async AI Services [8], [9] -->
+  <rect x="1156" y="124" width="392" height="486" rx="14" fill="#FAF5FF" stroke="#7C3AED" stroke-width="2" stroke-dasharray="7 4"/>
+  <text x="1352" y="143" font-family="'Segoe UI', Arial, sans-serif" font-size="11.5" font-weight="700" fill="#6D28D9" text-anchor="middle">Потоковий компонент ШІ [3] (VisionAIComponent)</text>
+
+  
+  <g filter="url(#shadow-sm)">
+    <rect x="1174" y="156" width="356" height="136" rx="11" fill="#FFFBEB" stroke="#D97706" stroke-width="2"/>
+    <rect x="1186" y="166" width="174" height="20" rx="10" fill="#B45309"/>
+    <text x="1273" y="179.5" font-family="'Segoe UI', Arial, sans-serif" font-size="10" font-weight="700" fill="#FFFFFF" text-anchor="middle">Етап 3.1 (DP-10 + ПР-7)</text>
+    <text x="1352" y="200" font-family="'Segoe UI', Arial, sans-serif" font-size="13.4" font-weight="700" fill="#78350F" text-anchor="middle">Контроль цілісності й розмиття</text>
+    <text x="1352" y="220.5" font-family="'Segoe UI', Arial, sans-serif" font-size="11.4" font-weight="400" fill="#334155" text-anchor="middle">• uniform &gt; 80% або lap &lt; 1.5 -&gt; SABOTAGE (NULL)</text>
+<text x="1352" y="236.1" font-family="'Segoe UI', Arial, sans-serif" font-size="11.4" font-weight="400" fill="#334155" text-anchor="middle">• 1.5 &lt;= lap &lt; 15.0 -&gt; WARN_BLUR (не блокує)</text>
+<text x="1352" y="251.7" font-family="'Segoe UI', Arial, sans-serif" font-size="11.4" font-weight="400" fill="#334155" text-anchor="middle">• Усунуто втрату порушників у розфокусі (ПР-7)</text>
+  </g>
+
+  
+  <g filter="url(#shadow-sm)">
+    <rect x="1174" y="310" width="356" height="162" rx="11" fill="#FFFFFF" stroke="#7C3AED" stroke-width="2"/>
+    <rect x="1186" y="320" width="222" height="20" rx="10" fill="#7C3AED"/>
+    <text x="1297" y="333.5" font-family="'Segoe UI', Arial, sans-serif" font-size="10" font-weight="700" fill="#FFFFFF" text-anchor="middle">Етап 3.2 (YOLOv8n + ByteTrack)</text>
+    <text x="1352" y="354" font-family="'Segoe UI', Arial, sans-serif" font-size="13.4" font-weight="700" fill="#4C1D95" text-anchor="middle">Детекція та трекінг усіх об'єктів</text>
+    <text x="1352" y="374.5" font-family="'Segoe UI', Arial, sans-serif" font-size="11.4" font-weight="400" fill="#334155" text-anchor="middle">• Виявляє всі об'єкти &gt;= conf_floor (0.25)</text>
+<text x="1352" y="390.1" font-family="'Segoe UI', Arial, sans-serif" font-size="11.4" font-weight="400" fill="#334155" text-anchor="middle">• Класи ПР-2: person, car, animal, unknown</text>
+<text x="1352" y="405.7" font-family="'Segoe UI', Arial, sans-serif" font-size="11.4" font-weight="400" fill="#334155" text-anchor="middle">• Присвоює track_id, trajectory_series</text>
+<text x="1352" y="421.3" font-family="'Segoe UI', Arial, sans-serif" font-size="11.4" font-weight="400" fill="#334155" text-anchor="middle">• Повний список detections[] без обрізання</text>
+  </g>
+
+  
+  <g filter="url(#shadow-sm)">
+    <rect x="1174" y="488" width="356" height="108" rx="11" fill="#FFFBEB" stroke="#D97706" stroke-width="2"/>
+    <rect x="1186" y="498" width="181" height="20" rx="10" fill="#B45309"/>
+    <text x="1276.5" y="511.5" font-family="'Segoe UI', Arial, sans-serif" font-size="10" font-weight="700" fill="#FFFFFF" text-anchor="middle">Етап 3.3 (SLA &lt;= 200 ms)</text>
+    <text x="1352" y="532" font-family="'Segoe UI', Arial, sans-serif" font-size="13.4" font-weight="700" fill="#78350F" text-anchor="middle">Реальна перевірка latency_ms</text>
+    <text x="1352" y="552.5" font-family="'Segoe UI', Arial, sans-serif" font-size="11.4" font-weight="400" fill="#334155" text-anchor="middle">• Медіана CPU 49.6 / 53.0 ms (&lt; 200 ms)</text>
+<text x="1352" y="568.1" font-family="'Segoe UI', Arial, sans-serif" font-size="11.4" font-weight="400" fill="#334155" text-anchor="middle">• При &gt; 200 ms -&gt; безпечний FALLBACK_NULL</text>
+  </g>
+
+  
+  <g filter="url(#shadow-sm)">
+    <rect x="1164" y="628" width="376" height="154" rx="11" fill="#FFFFFF" stroke="#7C3AED" stroke-width="2"/>
+    <rect x="1176" y="638" width="202" height="20" rx="10" fill="#7C3AED"/>
+    <text x="1277" y="651.5" font-family="'Segoe UI', Arial, sans-serif" font-size="10" font-weight="700" fill="#FFFFFF" text-anchor="middle">Фонові ШІ-сервіси [8] і [9]</text>
+    <text x="1352" y="672" font-family="'Segoe UI', Arial, sans-serif" font-size="13.4" font-weight="700" fill="#4C1D95" text-anchor="middle">[8] Курація датасету [S3] та</text>
+<text x="1352" y="689.5" font-family="'Segoe UI', Arial, sans-serif" font-size="13.4" font-weight="700" fill="#4C1D95" text-anchor="middle">[9] Анонімізація експорту</text>
+    <text x="1352" y="710" font-family="'Segoe UI', Arial, sans-serif" font-size="11.4" font-weight="400" fill="#334155" text-anchor="middle">• [8] Відбирає якісні кадри HITL у [S3] (DP-05)</text>
+<text x="1352" y="725.6" font-family="'Segoe UI', Arial, sans-serif" font-size="11.4" font-weight="400" fill="#334155" text-anchor="middle">• [9] Маскує сторонніх осіб при експорті з [6]</text>
+  </g>
+
+  <!-- COL 5: Decisions [4] SecurityRulesEngine -->
+  <rect x="1576" y="124" width="372" height="658" rx="14" fill="#FFFBEB" stroke="#D97706" stroke-width="2" stroke-dasharray="7 4"/>
+  <text x="1762" y="143" font-family="'Segoe UI', Arial, sans-serif" font-size="11.5" font-weight="700" fill="#92400E" text-anchor="middle">Рішення [4] — SecurityRulesEngine + політики [S1]</text>
+
+  
+  <g filter="url(#shadow-sm)">
+    <rect x="1594" y="156" width="336" height="174" rx="11" fill="#FFFBEB" stroke="#D97706" stroke-width="2"/>
+    <rect x="1606" y="166" width="106" height="20" rx="10" fill="#B45309"/>
+    <text x="1659" y="179.5" font-family="'Segoe UI', Arial, sans-serif" font-size="10" font-weight="700" fill="#FFFFFF" text-anchor="middle">DP-01 + DP-02</text>
+    <text x="1762" y="200" font-family="'Segoe UI', Arial, sans-serif" font-size="13.4" font-weight="700" fill="#78350F" text-anchor="middle">Пороги, класи та охоронна зона</text>
+    <text x="1762" y="220.5" font-family="'Segoe UI', Arial, sans-serif" font-size="11.4" font-weight="400" fill="#334155" text-anchor="middle">• Читає T_low (0.45 / 0.35), T_auto (0.75) зі [S1]</text>
+<text x="1762" y="236.1" font-family="'Segoe UI', Arial, sans-serif" font-size="11.4" font-weight="400" fill="#334155" text-anchor="middle">• Перевіряє полігон zone_polygon і розклад</text>
+<text x="1762" y="251.7" font-family="'Segoe UI', Arial, sans-serif" font-size="11.4" font-weight="400" fill="#334155" text-anchor="middle">• Цільові target_classes за політикою (person)</text>
+<text x="1762" y="267.3" font-family="'Segoe UI', Arial, sans-serif" font-size="11.4" font-weight="400" fill="#334155" text-anchor="middle">• Нецільові (animal/car) -&gt; тихий лог у [S1]</text>
+  </g>
+
+  
+  <g filter="url(#shadow-sm)">
+    <rect x="1594" y="350" width="336" height="202" rx="11" fill="#F0FDF4" stroke="#16A34A" stroke-width="2"/>
+    <rect x="1606" y="360" width="147" height="20" rx="10" fill="#15803D"/>
+    <text x="1679.5" y="373.5" font-family="'Segoe UI', Arial, sans-serif" font-size="10" font-weight="700" fill="#FFFFFF" text-anchor="middle">Фільтр ПР-7 + DP-03</text>
+    <text x="1762" y="394" font-family="'Segoe UI', Arial, sans-serif" font-size="13.4" font-weight="700" fill="#14532D" text-anchor="middle">Перевірка руху і дедуплікація</text>
+    <text x="1762" y="414.5" font-family="'Segoe UI', Arial, sans-serif" font-size="11.4" font-weight="400" fill="#334155" text-anchor="middle">• Просторове зміщення: delta_xy &gt;= 0.015</text>
+<text x="1762" y="430.1" font-family="'Segoe UI', Arial, sans-serif" font-size="11.4" font-weight="400" fill="#334155" text-anchor="middle">  за вікно &gt;= 0.3 с (відсікає статичні FP 0.851!)</text>
+<text x="1762" y="445.7" font-family="'Segoe UI', Arial, sans-serif" font-size="11.4" font-weight="400" fill="#334155" text-anchor="middle">• Нерухомий об'єкт або WARN_BLUR -&gt; HITL</text>
+<text x="1762" y="461.3" font-family="'Segoe UI', Arial, sans-serif" font-size="11.4" font-weight="400" fill="#334155" text-anchor="middle">• DP-03: відомий track_id -&gt; пригнічення</text>
+<text x="1762" y="476.9" font-family="'Segoe UI', Arial, sans-serif" font-size="11.4" font-weight="400" fill="#334155" text-anchor="middle">  повторних Push (скорочення спаму на 97.87%)</text>
+  </g>
+
+  
+  <g filter="url(#shadow-sm)">
+    <rect x="1594" y="572" width="336" height="194" rx="11" fill="#FEF2F2" stroke="#DC2626" stroke-width="2"/>
+    <rect x="1606" y="582" width="188" height="20" rx="10" fill="#B91C1C"/>
+    <text x="1700" y="595.5" font-family="'Segoe UI', Arial, sans-serif" font-size="10" font-weight="700" fill="#FFFFFF" text-anchor="middle">DP-04 / DP-07 / Ескалація</text>
+    <text x="1762" y="616" font-family="'Segoe UI', Arial, sans-serif" font-size="13.4" font-weight="700" fill="#7F1D1D" text-anchor="middle">Тривога, черга HITL і PTZ</text>
+    <text x="1762" y="636.5" font-family="'Segoe UI', Arial, sans-serif" font-size="11.4" font-weight="400" fill="#334155" text-anchor="middle">• &gt;= 0.75 + рух + OK -&gt; UC-01_AUTO_ALARM</text>
+<text x="1762" y="652.1" font-family="'Segoe UI', Arial, sans-serif" font-size="11.4" font-weight="400" fill="#334155" text-anchor="middle">• Сіра зона [0.45/0.35; 0.75) -&gt; UC-02 у [1]</text>
+<text x="1762" y="667.7" font-family="'Segoe UI', Arial, sans-serif" font-size="11.4" font-weight="400" fill="#334155" text-anchor="middle">• DP-10 саботаж -&gt; негайний push_sent=True</text>
+<text x="1762" y="683.3" font-family="'Segoe UI', Arial, sans-serif" font-size="11.4" font-weight="400" fill="#334155" text-anchor="middle">• Таймаут вночі 120 с -&gt; пульт; DP-07 -&gt; [2]</text>
+  </g>
+
+  <!-- COL 6: Outcomes / Results -->
+  
+  <g filter="url(#shadow-sm)">
+    <rect x="1984" y="134" width="344" height="200" rx="11" fill="#FEF2F2" stroke="#DC2626" stroke-width="2"/>
+    <rect x="1996" y="144" width="106" height="20" rx="10" fill="#B91C1C"/>
+    <text x="2049" y="157.5" font-family="'Segoe UI', Arial, sans-serif" font-size="10" font-weight="700" fill="#FFFFFF" text-anchor="middle">Компонент [5]</text>
+    <text x="2156" y="178" font-family="'Segoe UI', Arial, sans-serif" font-size="13.4" font-weight="700" fill="#7F1D1D" text-anchor="middle">Сервіс сповіщень та</text>
+<text x="2156" y="195.5" font-family="'Segoe UI', Arial, sans-serif" font-size="13.4" font-weight="700" fill="#7F1D1D" text-anchor="middle">екстреної ескалації</text>
+    <text x="2156" y="216" font-family="'Segoe UI', Arial, sans-serif" font-size="11.4" font-weight="400" fill="#334155" text-anchor="middle">• Формує Rich Push + фотодоказ із [6]</text>
+<text x="2156" y="231.6" font-family="'Segoe UI', Arial, sans-serif" font-size="11.4" font-weight="400" fill="#334155" text-anchor="middle">• Надсилає тривоги UC-01 та саботажу DP-10</text>
+<text x="2156" y="247.2" font-family="'Segoe UI', Arial, sans-serif" font-size="11.4" font-weight="400" fill="#334155" text-anchor="middle">• Ескалація на пульт охорони при таймауті</text>
+<text x="2156" y="262.8" font-family="'Segoe UI', Arial, sans-serif" font-size="11.4" font-weight="400" fill="#334155" text-anchor="middle">• Записує статус доставки у [S1]</text>
+  </g>
+
+  
+  <g filter="url(#shadow-sm)">
+    <rect x="1984" y="360" width="344" height="214" rx="11" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+    <rect x="1996" y="370" width="106" height="20" rx="10" fill="#1D4ED8"/>
+    <text x="2049" y="383.5" font-family="'Segoe UI', Arial, sans-serif" font-size="10" font-weight="700" fill="#FFFFFF" text-anchor="middle">Компонент [6]</text>
+    <text x="2156" y="404" font-family="'Segoe UI', Arial, sans-serif" font-size="13.4" font-weight="700" fill="#0F172A" text-anchor="middle">Сервіс відеоархіву,</text>
+<text x="2156" y="421.5" font-family="'Segoe UI', Arial, sans-serif" font-size="13.4" font-weight="700" fill="#0F172A" text-anchor="middle">пошуку та експорту</text>
+    <text x="2156" y="442" font-family="'Segoe UI', Arial, sans-serif" font-size="11.4" font-weight="400" fill="#334155" text-anchor="middle">• Зберігає відеокліпи і докази у [S2]</text>
+<text x="2156" y="457.6" font-family="'Segoe UI', Arial, sans-serif" font-size="11.4" font-weight="400" fill="#334155" text-anchor="middle">• Видає картки подій і медіа у клієнт [1]</text>
+<text x="2156" y="473.2" font-family="'Segoe UI', Arial, sans-serif" font-size="11.4" font-weight="400" fill="#334155" text-anchor="middle">• Передає кадри на курацію [8] -&gt; [S3]</text>
+<text x="2156" y="488.8" font-family="'Segoe UI', Arial, sans-serif" font-size="11.4" font-weight="400" fill="#334155" text-anchor="middle">• Анонімізує зовнішній експорт через [9]</text>
+  </g>
+
+  
+  <g filter="url(#shadow-sm)">
+    <rect x="1984" y="598" width="344" height="184" rx="11" fill="#FAF5FF" stroke="#7C3AED" stroke-width="2"/>
+    <rect x="1996" y="608" width="195" height="20" rx="10" fill="#6D28D9"/>
+    <text x="2093.5" y="621.5" font-family="'Segoe UI', Arial, sans-serif" font-size="10" font-weight="700" fill="#FFFFFF" text-anchor="middle">Результат для користувачів</text>
+    <text x="2156" y="642" font-family="'Segoe UI', Arial, sans-serif" font-size="13.4" font-weight="700" fill="#4C1D95" text-anchor="middle">Реакція Актора та</text>
+<text x="2156" y="659.5" font-family="'Segoe UI', Arial, sans-serif" font-size="13.4" font-weight="700" fill="#4C1D95" text-anchor="middle">замкнений цикл навчання</text>
+    <text x="2156" y="680" font-family="'Segoe UI', Arial, sans-serif" font-size="11.4" font-weight="400" fill="#334155" text-anchor="middle">• Власник/Оператор: реальна тривога або</text>
+<text x="2156" y="695.6" font-family="'Segoe UI', Arial, sans-serif" font-size="11.4" font-weight="400" fill="#334155" text-anchor="middle">  рішення «Точно / Хибно» в інтерфейсі [1]</text>
+<text x="2156" y="711.2" font-family="'Segoe UI', Arial, sans-serif" font-size="11.4" font-weight="400" fill="#334155" text-anchor="middle">• Зворотний зв'язок у [8] -&gt; [S3] оновлює</text>
+<text x="2156" y="726.8" font-family="'Segoe UI', Arial, sans-serif" font-size="11.4" font-weight="400" fill="#334155" text-anchor="middle">  ваги моделі [3] без зупинки потоку</text>
+  </g>
+
+  <!-- MAIN LEFT-TO-RIGHT ARROWS -->
+  <!-- C1 -> C2 -->
+  <path d="M 348 230 L 392 230" fill="none" stroke="#7C3AED" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-purple)"/>
+  <path d="M 348 475 L 370 475 L 370 640 L 392 640" fill="none" stroke="#334155" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-slate)"/>
+  
+  <g>
+    <rect x="335.5" y="449.25" width="69" height="21.5" rx="6" fill="#FFFFFF" fill-opacity="0.97" stroke="#CBD5E1" stroke-width="1"/>
+    <text x="370" y="461.75" font-family="'Segoe UI', Arial, sans-serif" font-size="10.4" font-weight="600" fill="#1E293B" text-anchor="middle">RTSP+NTP</text>
+  </g>
+
+  <!-- C2 -> C3 -->
+  <path d="M 732 215 L 776 215" fill="none" stroke="#1D4ED8" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-blue)"/>
+  <path d="M 732 435 L 754 435 L 754 275 L 776 275" fill="none" stroke="#059669" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-green)"/>
+  <path d="M 732 615 L 758 615 L 758 495 L 776 495" fill="none" stroke="#1D4ED8" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-blue)"/>
+  
+  <g>
+    <rect x="722.5" y="484.25" width="63" height="21.5" rx="6" fill="#FFFFFF" fill-opacity="0.97" stroke="#93C5FD" stroke-width="1"/>
+    <text x="754" y="496.75" font-family="'Segoe UI', Arial, sans-serif" font-size="10.4" font-weight="600" fill="#1E3A8A" text-anchor="middle">640x640</text>
+  </g>
+  <path d="M 562 324 L 562 348" fill="none" stroke="#1D4ED8" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-blue)"/>
+
+  <!-- C3 -> C4 -->
+  <path d="M 1120 465 L 1174 465" fill="none" stroke="#1D4ED8" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-blue)"/>
+  <path d="M 1120 200 L 1140 200 L 1140 835 L 1564 835 L 1564 245 L 1594 245" fill="none" stroke="#059669" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 3" marker-end="url(#arrow-green)"/>
+  
+  <g>
+    <rect x="822" y="824.25" width="684" height="21.5" rx="6" fill="#FFFFFF" fill-opacity="0.97" stroke="#86EFAC" stroke-width="1"/>
+    <text x="1164" y="836.75" font-family="'Segoe UI', Arial, sans-serif" font-size="10.4" font-weight="600" fill="#065F46" text-anchor="middle">Потік політик [S1] -&gt; [4]: T_low (0.45/0.35), T_auto (0.75), zone_polygon, target_classes (оминаючи [3])</text>
+  </g>
+
+  <!-- C4 internal + C4 -> C5 -->
+  <path d="M 1352 292 L 1352 310" fill="none" stroke="#7C3AED" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-purple)"/>
+  <path d="M 1352 472 L 1352 488" fill="none" stroke="#7C3AED" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-purple)"/>
+  <path d="M 1530 395 L 1594 395" fill="none" stroke="#7C3AED" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-purple)"/>
+  <path d="M 1530 225 L 1558 225 L 1558 640 L 1594 640" fill="none" stroke="#D97706" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 3" marker-end="url(#arrow-amber)"/>
+  
+  <g>
+    <rect x="1514.5" y="365.25" width="95" height="21.5" rx="6" fill="#FFFFFF" fill-opacity="0.97" stroke="#DDD6FE" stroke-width="1"/>
+    <text x="1562" y="377.75" font-family="'Segoe UI', Arial, sans-serif" font-size="10.4" font-weight="600" fill="#4C1D95" text-anchor="middle">detections[]</text>
+  </g>
+
+  <!-- C5 internal + C5 -> C6 -->
+  <path d="M 1762 330 L 1762 350" fill="none" stroke="#D97706" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-amber)"/>
+  <path d="M 1762 552 L 1762 572" fill="none" stroke="#D97706" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-amber)"/>
+  <path d="M 1930 620 L 1960 620 L 1960 230 L 1984 230" fill="none" stroke="#DC2626" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-red)"/>
+  <path d="M 1930 668 L 1968 668 L 1968 455 L 1984 455" fill="none" stroke="#1D4ED8" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-blue)"/>
+  <path d="M 1930 722 L 1984 722" fill="none" stroke="#7C3AED" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-purple)"/>
+  
+  <g>
+    <rect x="1942" y="184" width="40" height="32" rx="6" fill="#FFFFFF" fill-opacity="0.97" stroke="#FCA5A5" stroke-width="1"/>
+    <text x="1962" y="196.5" font-family="'Segoe UI', Arial, sans-serif" font-size="9" font-weight="600" fill="#991B1B" text-anchor="middle">UC-01</text>
+<text x="1962" y="208.5" font-family="'Segoe UI', Arial, sans-serif" font-size="9" font-weight="600" fill="#991B1B" text-anchor="middle">DP-10</text>
+  </g>
+
+  <!-- C6 downstream & feedback loops -->
+  <path d="M 2156 360 L 2156 334" fill="none" stroke="#1D4ED8" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 3" marker-end="url(#arrow-blue)"/>
+  <path d="M 2156 574 L 2156 598" fill="none" stroke="#7C3AED" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-purple)"/>
+  <path d="M 2156 782 L 2156 888 L 1352 888 L 1352 782" fill="none" stroke="#7C3AED" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 3" marker-end="url(#arrow-purple)"/>
+  
+  <g>
+    <rect x="1517.5" y="877.25" width="485" height="21.5" rx="6" fill="#FFFFFF" fill-opacity="0.97" stroke="#DDD6FE" stroke-width="1"/>
+    <text x="1760" y="889.75" font-family="'Segoe UI', Arial, sans-serif" font-size="10.4" font-weight="600" fill="#4C1D95" text-anchor="middle">Цикл донавчання: вердикти [1] -&gt; [8] курація -&gt; [S3] -&gt; оновлення ваг [3]</text>
+  </g>
+  <path d="M 1164 705 L 1120 705" fill="none" stroke="#059669" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-green)"/>
+  <path d="M 1984 180 L 1974 180 L 1974 922 L 190 922 L 190 782" fill="none" stroke="#DC2626" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 3" marker-end="url(#arrow-red)"/>
+  
+  <g>
+    <rect x="784.5" y="911.25" width="511" height="21.5" rx="6" fill="#FFFFFF" fill-opacity="0.97" stroke="#FCA5A5" stroke-width="1"/>
+    <text x="1040" y="923.75" font-family="'Segoe UI', Arial, sans-serif" font-size="10.4" font-weight="600" fill="#991B1B" text-anchor="middle">Вихідні Push / SMS / Сигнали тривоги від [5] -&gt; Зовнішні канали -&gt; Користувач</text>
+  </g>
+
+  <!-- Raw stream [2] -> [6] & [6] <-> [S2] -->
+  <path d="M 562 782 L 562 860 L 948 860 L 948 782" fill="none" stroke="#059669" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 3" marker-end="url(#arrow-green)"/>
+
+  <text x="1180" y="966" font-family="'Segoe UI', Arial, sans-serif" font-size="11.5" fill="#64748B" text-anchor="middle">Фінальна версія схеми (ПР-8): усунуто дублювання [3]/[4], додано фільтр руху delta_xy >= 0.015, режим WARN_BLUR, профіль T_low = 0.35 та реальний SLA &lt;= 200 ms</text>
+</svg>

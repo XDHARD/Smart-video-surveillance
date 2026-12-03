@@ -1,0 +1,699 @@
+{
+  "sweep": [
+    {
+      "threshold": 0.25,
+      "accuracy": 0.9531,
+      "precision": 0.9661,
+      "recall": 0.9344,
+      "f1": 0.95,
+      "far": 0.0299,
+      "miss_rate": 0.0656,
+      "tn": 65,
+      "fp": 2,
+      "fn": 4,
+      "tp": 57
+    },
+    {
+      "threshold": 0.35,
+      "accuracy": 0.9531,
+      "precision": 0.9825,
+      "recall": 0.918,
+      "f1": 0.9492,
+      "far": 0.0149,
+      "miss_rate": 0.082,
+      "tn": 66,
+      "fp": 1,
+      "fn": 5,
+      "tp": 56
+    },
+    {
+      "threshold": 0.4,
+      "accuracy": 0.9453,
+      "precision": 0.9821,
+      "recall": 0.9016,
+      "f1": 0.9402,
+      "far": 0.0149,
+      "miss_rate": 0.0984,
+      "tn": 66,
+      "fp": 1,
+      "fn": 6,
+      "tp": 55
+    },
+    {
+      "threshold": 0.45,
+      "accuracy": 0.9375,
+      "precision": 0.9818,
+      "recall": 0.8852,
+      "f1": 0.931,
+      "far": 0.0149,
+      "miss_rate": 0.1148,
+      "tn": 66,
+      "fp": 1,
+      "fn": 7,
+      "tp": 54
+    },
+    {
+      "threshold": 0.5,
+      "accuracy": 0.9297,
+      "precision": 0.9815,
+      "recall": 0.8689,
+      "f1": 0.9217,
+      "far": 0.0149,
+      "miss_rate": 0.1311,
+      "tn": 66,
+      "fp": 1,
+      "fn": 8,
+      "tp": 53
+    },
+    {
+      "threshold": 0.55,
+      "accuracy": 0.9297,
+      "precision": 0.9815,
+      "recall": 0.8689,
+      "f1": 0.9217,
+      "far": 0.0149,
+      "miss_rate": 0.1311,
+      "tn": 66,
+      "fp": 1,
+      "fn": 8,
+      "tp": 53
+    },
+    {
+      "threshold": 0.6,
+      "accuracy": 0.8984,
+      "precision": 0.98,
+      "recall": 0.8033,
+      "f1": 0.8829,
+      "far": 0.0149,
+      "miss_rate": 0.1967,
+      "tn": 66,
+      "fp": 1,
+      "fn": 12,
+      "tp": 49
+    },
+    {
+      "threshold": 0.65,
+      "accuracy": 0.8906,
+      "precision": 0.9796,
+      "recall": 0.7869,
+      "f1": 0.8727,
+      "far": 0.0149,
+      "miss_rate": 0.2131,
+      "tn": 66,
+      "fp": 1,
+      "fn": 13,
+      "tp": 48
+    },
+    {
+      "threshold": 0.7,
+      "accuracy": 0.8828,
+      "precision": 0.9792,
+      "recall": 0.7705,
+      "f1": 0.8624,
+      "far": 0.0149,
+      "miss_rate": 0.2295,
+      "tn": 66,
+      "fp": 1,
+      "fn": 14,
+      "tp": 47
+    },
+    {
+      "threshold": 0.75,
+      "accuracy": 0.8594,
+      "precision": 0.9778,
+      "recall": 0.7213,
+      "f1": 0.8302,
+      "far": 0.0149,
+      "miss_rate": 0.2787,
+      "tn": 66,
+      "fp": 1,
+      "fn": 17,
+      "tp": 44
+    },
+    {
+      "threshold": 0.8,
+      "accuracy": 0.8359,
+      "precision": 0.9762,
+      "recall": 0.6721,
+      "f1": 0.7961,
+      "far": 0.0149,
+      "miss_rate": 0.3279,
+      "tn": 66,
+      "fp": 1,
+      "fn": 20,
+      "tp": 41
+    },
+    {
+      "threshold": 0.85,
+      "accuracy": 0.7969,
+      "precision": 0.973,
+      "recall": 0.5902,
+      "f1": 0.7347,
+      "far": 0.0149,
+      "miss_rate": 0.4098,
+      "tn": 66,
+      "fp": 1,
+      "fn": 25,
+      "tp": 36
+    }
+  ],
+  "fps": [
+    {
+      "file": "000000000208.jpg",
+      "has_person": 0,
+      "gt_cls": [
+        71,
+        79
+      ],
+      "gt_person_count": 0,
+      "max_person_conf": 0.8509,
+      "lap_var": 316.28,
+      "uniform_share": 0.2043,
+      "preds": [
+        {
+          "domain": "person",
+          "coco_name": "person",
+          "conf": 0.8509,
+          "xywhn": [
+            0.2185,
+            0.7095,
+            0.301,
+            0.5797
+          ]
+        }
+      ]
+    }
+  ],
+  "fns": [
+    {
+      "file": "000000000127.jpg",
+      "has_person": 1,
+      "gt_cls": [
+        0,
+        13,
+        25,
+        26,
+        41,
+        43,
+        44,
+        55,
+        58,
+        60,
+        73
+      ],
+      "gt_person_count": 1,
+      "max_person_conf": 0.0,
+      "lap_var": 1667.2,
+      "uniform_share": 0.1027,
+      "preds": [
+        {
+          "domain": "unknown",
+          "coco_name": "knife",
+          "conf": 0.8648,
+          "xywhn": [
+            0.5495,
+            0.756,
+            0.1532,
+            0.3333
+          ]
+        },
+        {
+          "domain": "unknown",
+          "coco_name": "cup",
+          "conf": 0.8385,
+          "xywhn": [
+            0.7246,
+            0.5907,
+            0.2767,
+            0.2551
+          ]
+        },
+        {
+          "domain": "unknown",
+          "coco_name": "cake",
+          "conf": 0.8258,
+          "xywhn": [
+            0.3804,
+            0.6976,
+            0.1992,
+            0.2842
+          ]
+        },
+        {
+          "domain": "unknown",
+          "coco_name": "dining table",
+          "conf": 0.6822,
+          "xywhn": [
+            0.5779,
+            0.6223,
+            0.8408,
+            0.7396
+          ]
+        },
+        {
+          "domain": "unknown",
+          "coco_name": "spoon",
+          "conf": 0.4758,
+          "xywhn": [
+            0.6072,
+            0.6563,
+            0.1282,
+            0.1795
+          ]
+        },
+        {
+          "domain": "unknown",
+          "coco_name": "bench",
+          "conf": 0.3212,
+          "xywhn": [
+            0.0391,
+            0.3885,
+            0.0782,
+            0.1735
+          ]
+        },
+        {
+          "domain": "unknown",
+          "coco_name": "book",
+          "conf": 0.2868,
+          "xywhn": [
+            0.5033,
+            0.4814,
+            0.1994,
+            0.157
+          ]
+        },
+        {
+          "domain": "unknown",
+          "coco_name": "umbrella",
+          "conf": 0.2512,
+          "xywhn": [
+            0.2302,
+            0.0793,
+            0.0492,
+            0.1558
+          ]
+        }
+      ]
+    },
+    {
+      "file": "000000000149.jpg",
+      "has_person": 1,
+      "gt_cls": [
+        0,
+        2,
+        33
+      ],
+      "gt_person_count": 12,
+      "max_person_conf": 0.3588,
+      "lap_var": 928.4,
+      "uniform_share": 0.2117,
+      "preds": [
+        {
+          "domain": "unknown",
+          "coco_name": "kite",
+          "conf": 0.5918,
+          "xywhn": [
+            0.6974,
+            0.4695,
+            0.0201,
+            0.0377
+          ]
+        },
+        {
+          "domain": "unknown",
+          "coco_name": "kite",
+          "conf": 0.4833,
+          "xywhn": [
+            0.1307,
+            0.8111,
+            0.0659,
+            0.0343
+          ]
+        },
+        {
+          "domain": "unknown",
+          "coco_name": "kite",
+          "conf": 0.4803,
+          "xywhn": [
+            0.6875,
+            0.209,
+            0.0197,
+            0.0327
+          ]
+        },
+        {
+          "domain": "unknown",
+          "coco_name": "kite",
+          "conf": 0.4583,
+          "xywhn": [
+            0.6119,
+            0.6622,
+            0.0257,
+            0.0285
+          ]
+        },
+        {
+          "domain": "person",
+          "coco_name": "person",
+          "conf": 0.3588,
+          "xywhn": [
+            0.3717,
+            0.7633,
+            0.0196,
+            0.0587
+          ]
+        },
+        {
+          "domain": "unknown",
+          "coco_name": "kite",
+          "conf": 0.2814,
+          "xywhn": [
+            0.4484,
+            0.5962,
+            0.0226,
+            0.0201
+          ]
+        },
+        {
+          "domain": "person",
+          "coco_name": "person",
+          "conf": 0.2754,
+          "xywhn": [
+            0.3935,
+            0.7684,
+            0.0157,
+            0.0489
+          ]
+        },
+        {
+          "domain": "person",
+          "coco_name": "person",
+          "conf": 0.2439,
+          "xywhn": [
+            0.6362,
+            0.7769,
+            0.0222,
+            0.0322
+          ]
+        },
+        {
+          "domain": "person",
+          "coco_name": "person",
+          "conf": 0.2274,
+          "xywhn": [
+            0.8508,
+            0.7728,
+            0.0254,
+            0.0699
+          ]
+        }
+      ]
+    },
+    {
+      "file": "000000000151.jpg",
+      "has_person": 1,
+      "gt_cls": [
+        0,
+        6,
+        11
+      ],
+      "gt_person_count": 1,
+      "max_person_conf": 0.0,
+      "lap_var": 9093.91,
+      "uniform_share": 0.156,
+      "preds": [
+        {
+          "domain": "unknown",
+          "coco_name": "stop sign",
+          "conf": 0.9149,
+          "xywhn": [
+            0.4808,
+            0.539,
+            0.0763,
+            0.0582
+          ]
+        },
+        {
+          "domain": "unknown",
+          "coco_name": "train",
+          "conf": 0.2354,
+          "xywhn": [
+            0.7074,
+            0.5193,
+            0.5853,
+            0.9599
+          ]
+        }
+      ]
+    },
+    {
+      "file": "000000000397.jpg",
+      "has_person": 1,
+      "gt_cls": [
+        0,
+        41,
+        42,
+        53,
+        56,
+        60
+      ],
+      "gt_person_count": 1,
+      "max_person_conf": 0.2119,
+      "lap_var": 337.27,
+      "uniform_share": 0.1563,
+      "preds": [
+        {
+          "domain": "unknown",
+          "coco_name": "pizza",
+          "conf": 0.9053,
+          "xywhn": [
+            0.5025,
+            0.531,
+            0.985,
+            0.899
+          ]
+        },
+        {
+          "domain": "unknown",
+          "coco_name": "chair",
+          "conf": 0.3275,
+          "xywhn": [
+            0.8212,
+            0.0913,
+            0.159,
+            0.182
+          ]
+        },
+        {
+          "domain": "person",
+          "coco_name": "person",
+          "conf": 0.2119,
+          "xywhn": [
+            0.1861,
+            0.211,
+            0.3702,
+            0.4213
+          ]
+        }
+      ]
+    },
+    {
+      "file": "000000000471.jpg",
+      "has_person": 1,
+      "gt_cls": [
+        0,
+        5
+      ],
+      "gt_person_count": 1,
+      "max_person_conf": 0.0,
+      "lap_var": 1260.79,
+      "uniform_share": 0.1847,
+      "preds": [
+        {
+          "domain": "car",
+          "coco_name": "bus",
+          "conf": 0.9449,
+          "xywhn": [
+            0.5405,
+            0.5057,
+            0.7214,
+            0.5029
+          ]
+        }
+      ]
+    },
+    {
+      "file": "000000000520.jpg",
+      "has_person": 1,
+      "gt_cls": [
+        0,
+        14
+      ],
+      "gt_person_count": 3,
+      "max_person_conf": 0.4466,
+      "lap_var": 2587.53,
+      "uniform_share": 0.1488,
+      "preds": [
+        {
+          "domain": "animal",
+          "coco_name": "bird",
+          "conf": 0.703,
+          "xywhn": [
+            0.1821,
+            0.43,
+            0.0555,
+            0.0441
+          ]
+        },
+        {
+          "domain": "animal",
+          "coco_name": "bird",
+          "conf": 0.6709,
+          "xywhn": [
+            0.4965,
+            0.3148,
+            0.0539,
+            0.0451
+          ]
+        },
+        {
+          "domain": "animal",
+          "coco_name": "bird",
+          "conf": 0.6011,
+          "xywhn": [
+            0.3834,
+            0.2884,
+            0.0613,
+            0.0391
+          ]
+        },
+        {
+          "domain": "animal",
+          "coco_name": "bird",
+          "conf": 0.588,
+          "xywhn": [
+            0.018,
+            0.4075,
+            0.0358,
+            0.0342
+          ]
+        },
+        {
+          "domain": "animal",
+          "coco_name": "bird",
+          "conf": 0.5531,
+          "xywhn": [
+            0.7129,
+            0.3806,
+            0.0355,
+            0.0394
+          ]
+        },
+        {
+          "domain": "animal",
+          "coco_name": "bird",
+          "conf": 0.5392,
+          "xywhn": [
+            0.7174,
+            0.4669,
+            0.0324,
+            0.0315
+          ]
+        },
+        {
+          "domain": "person",
+          "coco_name": "person",
+          "conf": 0.4466,
+          "xywhn": [
+            0.3893,
+            0.6778,
+            0.0211,
+            0.0672
+          ]
+        },
+        {
+          "domain": "animal",
+          "coco_name": "bird",
+          "conf": 0.245,
+          "xywhn": [
+            0.2647,
+            0.3955,
+            0.0405,
+            0.027
+          ]
+        },
+        {
+          "domain": "person",
+          "coco_name": "person",
+          "conf": 0.2392,
+          "xywhn": [
+            0.7953,
+            0.6127,
+            0.0126,
+            0.0264
+          ]
+        }
+      ]
+    },
+    {
+      "file": "000000000641.jpg",
+      "has_person": 1,
+      "gt_cls": [
+        0,
+        1,
+        5
+      ],
+      "gt_person_count": 9,
+      "max_person_conf": 0.2982,
+      "lap_var": 3546.11,
+      "uniform_share": 0.198,
+      "preds": [
+        {
+          "domain": "car",
+          "coco_name": "bus",
+          "conf": 0.9301,
+          "xywhn": [
+            0.5465,
+            0.5082,
+            0.6468,
+            0.5497
+          ]
+        },
+        {
+          "domain": "person",
+          "coco_name": "person",
+          "conf": 0.2982,
+          "xywhn": [
+            0.9016,
+            0.6013,
+            0.018,
+            0.0992
+          ]
+        },
+        {
+          "domain": "person",
+          "coco_name": "person",
+          "conf": 0.274,
+          "xywhn": [
+            0.8911,
+            0.6272,
+            0.0243,
+            0.092
+          ]
+        },
+        {
+          "domain": "unknown",
+          "coco_name": "bicycle",
+          "conf": 0.2308,
+          "xywhn": [
+            0.1999,
+            0.609,
+            0.04,
+            0.0888
+          ]
+        }
+      ]
+    }
+  ]
+}
